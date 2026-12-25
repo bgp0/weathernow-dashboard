@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherNow — Live Weather Dashboard</title>
+<meta name="description" content="WeatherNow: search any city for current conditions, a 24-hour temperature chart and a 7-day forecast, powered by the free Open-Meteo API.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span></div>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">◐</span><div><strong>WeatherNow</strong><small>Live conditions, hour by hour</small></div></div>
+  <div class="unit-toggle" role="group" aria-label="Temperature unit">
+    <button id="unitC" class="active" type="button">°C</button>
+    <button id="unitF" type="button">°F</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="search-panel glass">
+    <form id="searchForm" autocomplete="off">
+      <label class="sr-only" for="cityInput">Search city</label>
+      <input id="cityInput" type="text" placeholder="Search a city — e.g. Alexandria, Paris, New York…" aria-label="Search city">
+      <button type="submit" class="btn-primary">Search</button>
+    </form>
+    <div id="suggestions" class="suggestions" hidden></div>
+    <div class="chips" aria-label="Preset cities">
+      <span>Quick:</span>
+      <button type="button" class="chip" data-city="Cairo" data-lat="30.0444" data-lon="31.2357" data-country="Egypt">Cairo</button>
+      <button type="button" class="chip" data-city="Dubai" data-lat="25.276987" data-lon="55.296249" data-country="United Arab Emirates">Dubai</button>
+      <button type="button" class="chip" data-city="London" data-lat="51.5074" data-lon="-0.1278" data-country="United Kingdom">London</button>
+      <button type="button" class="chip" data-city="Istanbul" data-lat="41.0082" data-lon="28.9784" data-country="Türkiye">Istanbul</button>
+      <button type="button" class="chip" data-city="Tokyo" data-lat="35.6762" data-lon="139.6503" data-country="Japan">Tokyo</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Loading Cairo…</p>
+  </section>
+
+  <section class="grid-main">
+    <article class="glass current" aria-labelledby="placeName">
+      <p class="eyebrow">Current conditions</p>
+      <h1 id="placeName">Cairo</h1>
+      <p id="placeMeta" class="muted">Egypt · —</p>
+      <div class="current-row">
+        <div id="weatherIcon" class="big-icon" aria-hidden="true">☀️</div>
+        <div>
+          <div id="currentTemp" class="big-temp">--°</div>
+          <div id="weatherLabel" class="weather-label">—</div>
+          <div id="feelsLike" class="muted">Feels like --°</div>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>Humidity</dt><dd id="humidity">--%</dd></div>
+        <div><dt>Wind</dt><dd id="wind">-- km/h</dd></div>
+        <div><dt>Sunrise</dt><dd id="sunrise">--:--</dd></div>
+        <div><dt>Sunset</dt><dd id="sunset">--:--</dd></div>
+      </dl>
+    </article>
+
+    <article class="glass chart-card">
+      <div class="card-head"><div><p class="eyebrow">Next 24 hours</p><h2>Temperature</h2></div><span id="chartRange" class="pill">—</span></div>
+      <canvas id="tempChart" width="760" height="280" aria-label="24 hour temperature chart" role="img"></canvas>
+      <p class="muted small">Hourly temperature from the forecast API, drawn on canvas with no chart library. Hover / tap points for values in the tooltip below the chart on small screens.</p>
+      <p id="chartTip" class="chart-tip" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <section class="glass forecast">
+    <div class="card-head"><div><p class="eyebrow">Outlook</p><h2>7-day forecast</h2></div><span class="pill">Open-Meteo</span></div>
+    <div id="dailyCards" class="daily-grid"></div>
+  </section>
+
+  <footer>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (free, no API key). Times shown in the selected city's timezone.</footer>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
